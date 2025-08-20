@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ミニ・インタラクティブWebページ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>ミニ・インタラクティブWebページ</h1>
+    <button id="themeToggle" class="btn" aria-label="テーマ切替">🌗 テーマ</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>概要</h2>
+      <p>
+        このページは <strong>HTML / CSS / JavaScript</strong> だけで作成されたサンプルです。
+        レスポンシブ対応、テーマ切替、ミニTodo、現在時刻表示などの小さな機能を入れています。
+      </p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>現在時刻</h3>
+        <p id="clock" class="mono">--:--:--</p>
+      </div>
+
+      <div class="card">
+        <h3>ミニTodo</h3>
+        <form id="todoForm" class="todo-form">
+          <input type="text" id="todoInput" placeholder="やることを入力..." aria-label="新しいTodo" />
+          <button class="btn" type="submit">追加</button>
+        </form>
+        <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+        <button id="clearTodos" class="btn btn-outline">全削除</button>
+      </div>
+
+      <div class="card">
+        <h3>ミニ・デモ</h3>
+        <p>下のボタンを押すとカードが小さく跳ねます。</p>
+        <button id="pulseBtn" class="btn">ポン！</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Example. これはデモ用サイトです。</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+/* ベースリセット（簡易） */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+:root {
+  --bg: #0b1020;
+  --panel: #121a35;
+  --text: #eaf2ff;
+  --muted: #a9b7d6;
+  --accent: #6ea8fe;
+  --accent-2: #9ad0ff;
+  --ring: rgba(110,168,254,0.6);
+  --shadow: rgba(0,0,0,0.35);
+}
+
+.light {
+  --bg: #f7f9fc;
+  --panel: #ffffff;
+  --text: #0e1222;
+  --muted: #4b5563;
+  --accent: #2563eb;
+  --accent-2: #60a5fa;
+  --ring: rgba(37,99,235,0.35);
+  --shadow: rgba(0,0,0,0.1);
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans', 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  background: radial-gradient(80vw 80vh at 10% 10%, rgba(110,168,254,0.07), transparent 40%),
+              radial-gradient(60vw 60vh at 90% 20%, rgba(154,208,255,0.08), transparent 45%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.site-header, .site-footer {
+  backdrop-filter: saturate(140%) blur(8px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.0));
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 16px clamp(16px, 4vw, 40px);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin: 32px auto 48px;
+}
+
+h1, h2, h3 {
+  line-height: 1.35;
+  margin: 0 0 12px;
+}
+
+p { margin: 0 0 12px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.card {
+  grid-column: span 12;
+  background: linear-gradient(180deg, var(--panel), color-mix(in oklab, var(--panel), black 4%));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 30px var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px var(--shadow); }
+
+@media (min-width: 720px) {
+  .card:nth-child(1) { grid-column: span 12; }
+  .card:nth-child(2) { grid-column: span 7; }
+  .card:nth-child(3) { grid-column: span 5; }
+}
+
+.btn {
+  cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--accent), white 15%);
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: white;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px var(--ring);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease, opacity 120ms ease;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.btn:active { transform: translateY(0); box-shadow: 0 3px 8px var(--ring); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: none;
+}
+
+.todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.todo-form input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: color-mix(in oklab, var(--panel), white 6%);
+  color: var(--text);
+}
+.todo-form input:focus { outline: none; border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--ring); }
+
+.todo-list {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--panel), black 2%);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.todo-item .left { display: flex; gap: 8px; align-items: center; }
+.todo-item input[type="checkbox"] { transform: translateY(1px); }
+
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+.pulse { animation: pulse 500ms ease; }
+@keyframes pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
